@@ -1,15 +1,20 @@
 // import { useState } from "react"
 
-export default function SecretRoom({ banana, answer, handleAnswer}) {
+import { useContext } from "react"
+import { MessageContext } from "../context/messageContext"
+
+export default function SecretRoom() {  
+
+const { question, answer, handleAnswer } = useContext(MessageContext)  
 
     return (
         <div className="flex flex-col justify-center items-center pt-10 bg-black w-[90%]">
             <h1 >SecretRoom</h1>
-            {banana ? banana : "Waiting for a message..."}
+            {question ? question : "Waiting for a message..."}  
 
             <p>message from outside:  
                 <span className="text-yellow-300">
-                    {banana ? banana : "Waiting for a message..."}
+                    {question ? question : "Waiting for a message..."} 
                 </span>
             </p>
 
